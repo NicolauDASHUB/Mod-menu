@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NCL AUXILIO</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background: #000 url('https://i.imgur.com/5z2vL9k.jpg') center/cover no-repeat fixed;
+      font-family: 'Arial', sans-serif;
+      color: #fff;
+      text-align: center;
+      height: 100vh;
+      overflow: hidden;
+    }
+    .overlay {
+      background: rgba(0, 0, 0, 0.75);
+      min-height: 100vh;
+      padding: 20px;
+    }
+    h1 {
+      font-size: 42px;
+      color: #ff0000;
+      text-shadow: 0 0 15px #ff0000, 0 0 30px #ff0000;
+      margin: 20px 0 10px;
+      letter-spacing: 4px;
+    }
+    .menu {
+      background: rgba(20, 20, 20, 0.9);
+      border: 3px solid #ff0000;
+      border-radius: 15px;
+      max-width: 420px;
+      margin: 20px auto;
+      padding: 20px;
+      box-shadow: 0 0 30px rgba(255, 0, 0, 0.6);
+    }
+    .option {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 15px;
+      margin: 10px 0;
+      background: rgba(0, 0, 0, 0.6);
+      border-radius: 8px;
+      border-left: 5px solid #ff0000;
+      font-size: 18px;
+    }
+    .toggle {
+      position: relative;
+      width: 60px;
+      height: 30px;
+      background: #333;
+      border-radius: 30px;
+      cursor: pointer;
+    }
+    .toggle::after {
+      content: '';
+      position: absolute;
+      width: 26px;
+      height: 26px;
+      background: #fff;
+      border-radius: 50%;
+      top: 2px;
+      left: 2px;
+      transition: 0.3s;
+    }
+    .toggle.on {
+      background: #00ff00;
+    }
+    .toggle.on::after {
+      transform: translateX(30px);
+    }
+    .weapons {
+      margin-top: 20px;
+      padding: 15px;
+      background: rgba(0, 0, 0, 0.7);
+      border-radius: 10px;
+    }
+    button {
+      background: #ff0000;
+      color: white;
+      border: none;
+      padding: 12px 25px;
+      margin: 8px 5px;
+      border-radius: 8px;
+      font-weight: bold;
+      cursor: pointer;
+      font-size: 16px;
+      min-width: 90px;
+    }
+    button.active {
+      background: #00ff00;
+      color: black;
+    }
+    #injectBtn {
+      background: linear-gradient(#ff0000, #aa0000);
+      font-size: 22px;
+      padding: 18px 50px;
+      margin: 15px 0;
+      width: 80%;
+      box-shadow: 0 0 25px #ff0000;
+    }
+    #backgroundBtn {
+      background: #6600ff;
+      font-size: 18px;
+      padding: 14px 30px;
+    }
+  </style>
+</head>
+<body>
+  <div class="overlay">
+    <h1>NCL AUXILIO</h1>
+
+    <div class="menu">
+      <div class="option">
+        <span>Sem Recuo</span>
+        <div class="toggle on" onclick="this.classList.toggle('on')"></div>
+      </div>
+      <div class="option">
+        <span>HS 50% (não aimbot)</span>
+        <div class="toggle on" onclick="this.classList.toggle('on')"></div>
+      </div>
+      <div class="option">
+        <span>Não Passar da Cabeça</span>
+        <div class="toggle" onclick="this.classList.toggle('on')"></div>
+      </div>
+      <div class="option">
+        <span>Jogo Mais Leve</span>
+        <div class="toggle on" onclick="this.classList.toggle('on')"></div>
+      </div>
+      <div class="option">
+        <span>Resfriar CPU (Beta)</span>
+        <div class="toggle" onclick="this.classList.toggle('on')"></div>
+      </div>
+      <div class="option">
+        <span>HS 80%</span>
+        <div class="toggle" onclick="this.classList.toggle('on')"></div>
+      </div>
+      <div class="option">
+        <span>HS 90%</span>
+        <div class="toggle on" onclick="this.classList.toggle('on')"></div>
+      </div>
+
+      <div class="weapons">
+        <p><strong>Arma que Gruda Mais Fácil</strong></p>
+        <button onclick="selectWeapon(this)" class="active">UMP</button>
+        <button onclick="selectWeapon(this)">XM8</button>
+        <button onclick="selectWeapon(this)">DOZE</button>
+      </div>
+
+      <button id="injectBtn" onclick="inject()">INJETAR!</button>
+      <button id="backgroundBtn" onclick="backgroundMode()">Rodar em Segundo Plano</button>
+    </div>
+  </div>
+
+  <script>
+    function selectWeapon(btn) {
+      document.querySelectorAll('.weapons button').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    }
+
+    function inject() {
+      const btn = document.getElementById('injectBtn');
+      const originalText = btn.innerHTML;
+      
+      btn.innerHTML = 'INJETANDO...';
+      btn.style.background = '#ff8800';
+      btn.disabled = true;
+
+      setTimeout(() => {
+        btn.innerHTML = 'CONCLUÍDO 🍓';
+        btn.style.background = '#00ff00';
+        
+        setTimeout(() => {
+          btn.innerHTML = originalText;
+          btn.style.background = '';
+          btn.disabled = false;
+        }, 2500);
+      }, 1800);
+    }
+
+    function backgroundMode() {
+      const btn = document.getElementById('backgroundBtn');
+      const originalText = btn.innerHTML;
+      
+      btn.innerHTML = 'ATIVANDO...';
+      btn.style.background = '#ff8800';
+      btn.disabled = true;
+
+      setTimeout(() => {
+        btn.innerHTML = 'RODANDO EM SEGUNDO PLANO 🍓';
+        btn.style.background = '#00ff00';
+        
+        setTimeout(() => {
+          btn.innerHTML = originalText;
+          btn.style.background = '';
+          btn.disabled = false;
+        }, 3000);
+      }, 1200);
+    }
+  </script>
+</body>
+</html>
